@@ -1,4 +1,4 @@
-﻿namespace mvcSession3Task.ViewModels
+﻿namespace mvcSession3Task.ViewModels.Plans
 {
     public class PlanViewModel
     {

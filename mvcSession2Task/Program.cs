@@ -1,7 +1,10 @@
 using Microsoft.EntityFrameworkCore;
 using mvcSession2Task.Contexts;
+using mvcSession3Task.Profiles;
 using mvcSession3Task.Repositories.Classes;
 using mvcSession3Task.Repositories.Interfaces;
+using mvcSession3Task.Services.Classes;
+using mvcSession3Task.Services.Interfaces;
 
 namespace mvcSession2Task
 {
@@ -22,6 +25,13 @@ namespace mvcSession2Task
             });
             builder.Services.AddScoped<IPlanRepository, PlanRepository>();
             builder.Services.AddScoped<IMembershipRepository, MembershipRepository>();
+            builder.Services.AddScoped<IPlanService, PlanService>();
+            builder.Services.AddScoped<IMemberRepository, MemberRepository>();
+            builder.Services.AddScoped<IMemberService, MemberService>();
+            builder.Services.AddAutoMapper(config =>
+            {
+                config.AddProfile(new MappingProfile());
+            });
             #endregion
             var app = builder.Build();
 
